@@ -1,10 +1,9 @@
-﻿"""busqueda.py - Consulta de expedientes por codigo (binaria) y por DNI (lineal)."""
+﻿"""busqueda.py - Algoritmos de consulta de expedientes (binaria y lineal)."""
 
 
 def buscar_por_codigo(registros, codigo):
-    """Busqueda binaria por codigo. Requiere la lista ordenada por codigo.
-    Devuelve el expediente o None. Complejidad O(log n), frente al O(n) de
-    revisar el cuaderno hoja por hoja."""
+    """Busqueda binaria por codigo. Requiere lista ordenada por codigo.
+    Complejidad temporal: O(log n). Retorna el diccionario o None."""
     inicio = 0
     fin = len(registros) - 1
     while inicio <= fin:
@@ -20,6 +19,12 @@ def buscar_por_codigo(registros, codigo):
 
 
 def buscar_por_dni(registros, dni):
-    """Un ciudadano puede tener varios expedientes: devuelve una lista
-    (vacia si no hay ninguno). Busqueda lineal, O(n)."""
+    """Busqueda lineal por DNI. Retorna todos los expedientes del ciudadano.
+    Complejidad temporal: O(n)."""
     return [r for r in registros if r["dni"] == dni]
+
+
+def filtrar_por_estado(registros, estado):
+    """Filtra expedientes segun su estado actual. Complejidad: O(n)."""
+    estado = estado.strip().upper()
+    return [r for r in registros if r["estado"] == estado]
