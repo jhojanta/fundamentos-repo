@@ -1,2 +1,5 @@
-﻿__pycache__/
+﻿_pycache_/
 expedientes.txt
+expedientes.txt.bak
+expedientes.txt.tmp
+cargos/
